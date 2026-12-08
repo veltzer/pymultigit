@@ -198,11 +198,7 @@ def check_workflow_exists_for_makefile() -> None:
 
 
 @register_endpoint(
-    configs=[
-        ConfigDebug,
-        ConfigMain,
-        ConfigOutput,
-        ConfigGrep],
+    configs=[ConfigDebug, ConfigMain, ConfigOutput, ConfigGrep],
     description="Grep multiple repositories for pattern",
 )
 def grep() -> None:

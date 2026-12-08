@@ -2,7 +2,6 @@
 All configurations for pymultigit
 """
 
-
 from pytconf import Config, ParamCreator
 
 
@@ -10,6 +9,7 @@ class ConfigOutput(Config):
     """
     Parameters to control output
     """
+
     terse = ParamCreator.create_bool(
         help_string="be terse?",
         default=False,
@@ -32,6 +32,7 @@ class ConfigDebug(Config):
     """
     Parameters for debug
     """
+
     debug_verbose = ParamCreator.create_bool(
         help_string="be verbose?",
         default=False,
@@ -50,14 +51,12 @@ class ConfigMain(Config):
     """
     Main parameters
     """
+
     sort = ParamCreator.create_bool(
         help_string="sort results by project name?",
         default=True,
     )
-    glob = ParamCreator.create_str(
-        help_string="what glob to use?",
-        default="*/*.git"
-    )
+    glob = ParamCreator.create_str(help_string="what glob to use?", default="*/*.git")
     use_glob = ParamCreator.create_bool(
         help_string="Should I use glob or list of folders?",
         default=True,
@@ -105,6 +104,7 @@ class ConfigSubprocess(Config):
     """
     Parameters to configure how we run subprocess
     """
+
     print_command = ParamCreator.create_bool(
         help_string="print out commands",
         default=False,

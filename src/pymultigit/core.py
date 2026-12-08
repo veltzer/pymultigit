@@ -52,7 +52,15 @@ def run(args: list[str], *, do_exit: bool = True) -> tuple[str, str, int]:
     return res_out, res_err, p.returncode
 
 
-def do_count(fnc: Callable[[git.Repo], bool], attr_name: str, not_attr_name: str, attr_plural: str, *, print_attr: bool, print_not_attr: bool) -> None:
+def do_count(
+    fnc: Callable[[git.Repo], bool],
+    attr_name: str,
+    not_attr_name: str,
+    attr_plural: str,
+    *,
+    print_attr: bool,
+    print_not_attr: bool,
+) -> None:
     count = 0
     count_attr = 0
     for project_dir in projects():
@@ -154,9 +162,11 @@ def do_build_venv_make() -> None:
         if ConfigOutput.print_not:
             print("not a make venv folder (either Makefile or .venv/default is not there)")
         return
-    check_call_ve([
-        "make",
-    ])
+    check_call_ve(
+        [
+            "make",
+        ]
+    )
 
 
 def do_build_make() -> None:
@@ -191,10 +201,7 @@ def do_grep() -> None:
         args.append("--quiet")
     args.append(ConfigGrep.regexp)
     if ConfigGrep.files is not None:
-        args.extend([
-            "--",
-            ConfigGrep.files
-        ])
+        args.extend(["--", ConfigGrep.files])
     with subprocess.Popen(
         args,
         shell=False,
@@ -236,7 +243,15 @@ def do_branch_github() -> str:
     """
     https://stackoverflow.com/questions/28666357/git-how-to-get-default-branch
     """
-    args = ["gh", "repo", "view", "--json", "defaultBranchRef", "--jq", ".defaultBranchRef.name",]
+    args = [
+        "gh",
+        "repo",
+        "view",
+        "--json",
+        "defaultBranchRef",
+        "--jq",
+        ".defaultBranchRef.name",
+    ]
     return subprocess.check_output(args).decode().strip()
 
 
@@ -251,28 +266,32 @@ def do_diff() -> int:
 
 
 def do_status() -> str | None:
-    (res_out, res_err, _) = run([
-        "git",
-        "status",
-        # porcelain is guaranteed to have parsable output and not
-        # change across git versions
-        "--porcelain",
-        # when using --porcelain branch information is not shown,
-        # this flag makes it not so, the problem with it is that
-        # it produces output which should be parsed and that is
-        # why we do not used it and use the "git rev-list" that follows...
-        # "--branch"
-        # "--short",
-    ])
+    (res_out, res_err, _) = run(
+        [
+            "git",
+            "status",
+            # porcelain is guaranteed to have parsable output and not
+            # change across git versions
+            "--porcelain",
+            # when using --porcelain branch information is not shown,
+            # this flag makes it not so, the problem with it is that
+            # it produces output which should be parsed and that is
+            # why we do not used it and use the "git rev-list" that follows...
+            # "--branch"
+            # "--short",
+        ]
+    )
     if res_out != "" or res_err != "":
         return res_out + res_err
-    (res_out, res_err, _) = run([
-        "git",
-        "rev-list",
-        "--left-only",
-        "--count",
-        "@...@{upstream}",
-    ])
+    (res_out, res_err, _) = run(
+        [
+            "git",
+            "rev-list",
+            "--left-only",
+            "--count",
+            "@...@{upstream}",
+        ]
+    )
     if res_out != "0\n" or res_err != "":
         return res_out + res_err
     return None
